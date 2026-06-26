@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Conta</title>
+    <link rel="stylesheet" href="css/conta.css">
+</head>
+<body>
+
+    <header class="topo">
+        <div class="topo-conteudo">
+            <span class="topo-logo">🏦 Caixa Eletrônico</span>
+            <div class="topo-usuario">
+                <span>Olá, <strong id="nome-usuario">Usuário</strong></span>
+                <button id="btn-sair" class="btn-sair" onclick="sair()">Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="conteudo">
+
+        <!-- SALDO -->
+        <section class="card" id="secao-saldo">
+            <h2 class="card-titulo">💰 Saldo disponível</h2>
+            <p class="saldo-valor" id="saldo-exibido">R$ ---</p>
+            <button id="btn-consultar-saldo" class="btn-primario" onclick="consultarSaldo()">Consultar saldo</button>
+        </section>
+
+        <!-- SAQUE -->
+        <section class="card" id="secao-saque">
+            <h2 class="card-titulo">💸 Saque</h2>
+            <div class="campo">
+                <label for="valor-saque">Valor do saque (R$)</label>
+                <input type="number" id="valor-saque" placeholder="0" min="0" step="1">
+            </div>
+            <button id="btn-sacar" class="btn-primario" onclick="sacar()">Sacar</button>
+
+            <div id="cedulas-resultado" class="cedulas-resultado oculto">
+                <p class="cedulas-titulo">Cédulas entregues:</p>
+                <ul id="lista-cedulas"></ul>
+            </div>
+        </section>
+
+        <!-- DEPÓSITO -->
+        <section class="card" id="secao-deposito">
+            <h2 class="card-titulo">📥 Depósito</h2>
+            <div class="campo">
+                <label for="valor-deposito">Valor do depósito (R$)</label>
+                <input type="number" id="valor-deposito" placeholder="0" min="0" step="1">
+            </div>
+            <button id="btn-depositar" class="btn-primario" onclick="depositar()">Depositar</button>
+        </section>
+
+        <!-- HISTÓRICO -->
+        <section class="card card-largo" id="secao-historico">
+            <h2 class="card-titulo">📋 Histórico de transações</h2>
+            <div class="tabela-container">
+                <table id="tabela-historico">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Tipo</th>
+                            <th>Valor</th>
+                            <th>Saldo após</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpo-historico">
+                        <tr id="historico-vazio">
+                            <td colspan="4" class="historico-vazio">Nenhuma transação registrada.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/pagina-inicial.js"></script>
+</body>
+</html>
